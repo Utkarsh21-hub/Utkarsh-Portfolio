@@ -1,0 +1,6 @@
+{
+  "name": "Utkarsh Srivastava — 3D Constellation Portfolio",
+  "description": "Interactive 3D constellation portfolio of Utkarsh Srivastava — AI Security (MLSecOps), Local AI systems, and Full-Stack Engineering.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
