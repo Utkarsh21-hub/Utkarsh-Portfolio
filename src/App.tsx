@@ -119,7 +119,7 @@ export default function App() {
       </footer>
 
       {/* Collapsible Corner Dev Tuner */}
-      <DevTuner />
+      
 
       {/* Visual Archive Full-Screen Lightbox Modal */}
       {lightboxItem && (

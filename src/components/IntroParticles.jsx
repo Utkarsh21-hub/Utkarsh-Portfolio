@@ -5,13 +5,6 @@ import { SCATTER_HUB_CENTERS } from '../data/introScript';
 import { createSeededRandom } from '../utils/constellationMath';
 
 // Vite build-time glob check so optional drop-in `/assets/portrait-points.json` loads with ZERO 404 console errors when absent.
-const OPTIONAL_PORTRAIT_ASSETS =
-  typeof import.meta !== 'undefined' && typeof import.meta.glob === 'function'
-    ? import.meta.glob('/public/assets/portrait-points.json', {
-        query: '?url',
-        import: 'default',
-      })
-    : {};
 
 const VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
@@ -369,7 +362,7 @@ function sampleAnatomicalBrain(rand) {
     // Flatten medial wall cleanly so left & right hemispheres sit close with a NARROW realistic longitudinal fissure
     const isMedial = lx * side < 0;
     if (isMedial) {
-      lx *= 0.14;
+      lx *= 0.18;
     }
 
     // Sculpt distinct temporal lobe bulge on lower lateral sides + Sylvian lateral fissure tuck
@@ -408,12 +401,12 @@ function sampleAnatomicalBrain(rand) {
     const fissureCurve = Math.sin(lz * 1.2) * 0.025;
     const shell = (0.93 + rand() * 0.08) * radialDisp;
 
-    const px = lx * shell + side * 0.075 + fissureCurve;
+    const px = lx * shell + side * 0.105 + fissureCurve;
     const py = ly * shell + 0.24;
     const pz = lz * shell;
 
-    // Cortical crest height (gyri crests brighter, sulci valleys deeper)
-    const crest = Math.max(0.18, Math.min(1.0, 0.56 + combinedFold * 0.42 - sylvianGroove * 2.2));
+    const rawCrest = Math.max(0.18, Math.min(1.0, 0.56 + combinedFold * 0.42 - sylvianGroove * 2.2));
+    const crest = isMedial ? rawCrest * 0.28 : rawCrest;
     return { x: px, y: py, z: pz, crest, neuralWeight: 0.42 + Math.max(0, combinedFold) * 0.45 };
   }
 
@@ -595,42 +588,48 @@ export default function IntroParticles({ appPhase, introTimelineRef }) {
   const buffers = useMemo(() => buildIntroParticleBuffers(particleCount), [particleCount]);
 
   // Optional async `/assets/portrait-points.json` override loader (zero 404 console errors when absent)
+// Load `/assets/portrait-points.json` directly from public/assets/
   useEffect(() => {
     let cancelled = false;
 
     const loadOptionalPortrait = async () => {
-      let url =
-        typeof window !== 'undefined'
-          ? window.__PORTFOLIO_ASSETS__?.portraitPointsUrl || null
-          : null;
-
-      if (!url) {
-        const keys = Object.keys(OPTIONAL_PORTRAIT_ASSETS);
-        if (keys.length > 0) {
-          try {
-            url = await OPTIONAL_PORTRAIT_ASSETS[keys[0]]();
-          } catch {
-            url = null;
-          }
-        }
-      }
-
-      if (!url || cancelled) return;
-
       try {
-        const response = await fetch(url);
+        const response = await fetch('/assets/portrait-points.json');
         if (!response.ok || cancelled) return;
         const json = await response.json();
         const resampled = resamplePortraitPoints(json, particleCount);
+
         if (resampled && !cancelled && geometryRef.current) {
-          const attr = geometryRef.current.getAttribute('aPosPortrait');
-          if (attr) {
-            attr.array.set(resampled);
-            attr.needsUpdate = true;
+          const posAttr = geometryRef.current.getAttribute('aPosPortrait');
+          const shadeAttr = geometryRef.current.getAttribute('aShading');
+
+          if (posAttr) {
+            posAttr.array.set(resampled);
+            posAttr.needsUpdate = true;
           }
+
+          // Map real Z-depth into portrait brightness so nose, brow, and cheekbones pop
+          if (shadeAttr) {
+            let minZ = Infinity;
+            let maxZ = -Infinity;
+            for (let i = 0; i < particleCount; i++) {
+              const z = resampled[i * 3 + 2];
+              if (z < minZ) minZ = z;
+              if (z > maxZ) maxZ = z;
+            }
+            const spanZ = Math.max(0.001, maxZ - minZ);
+            for (let i = 0; i < particleCount; i++) {
+              const zNorm = (resampled[i * 3 + 2] - minZ) / spanZ;
+              shadeAttr.array[i * 3] = 0.28 + zNorm * 0.92;
+              shadeAttr.array[i * 3 + 1] = (1.0 - zNorm) * 0.45;
+            }
+            shadeAttr.needsUpdate = true;
+          }
+
+          console.log('[IntroParticles] Loaded custom 3D portrait:', resampled.length / 3, 'points');
         }
-      } catch {
-        // Gracefully keep procedural portrait bust on parse/fetch error
+      } catch (err) {
+        console.warn('[IntroParticles] Using procedural bust:', err);
       }
     };
 
