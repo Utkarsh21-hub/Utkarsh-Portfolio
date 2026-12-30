@@ -142,8 +142,8 @@ export default function DetailDrawer() {
             </button>
           </div>
 
-          {/* Rich Description (for Center, Project item, Skills hub, Achievements, Contact) */}
-          {!isGalleryView && (
+          {/* Rich Description (for Project item, Skills hub, Achievements, Contact) */}
+          {!isGalleryView && !isCenterView && (
             <p className="mt-6 text-[15px] leading-[1.7] text-slate-400 max-w-xl">
               {isProjectItem ? node.summary || node.description : node.description}
             </p>
@@ -152,6 +152,19 @@ export default function DetailDrawer() {
           {/* ------------------------------------------------------------
               SPECIALIZED VIEW 1: CENTER HUB
              ------------------------------------------------------------ */}
+          {isCenterView && node.description && (
+            <section className="mt-8 pt-6 border-t border-white/10">
+              <h2 className="text-[12px] font-medium text-slate-400 mb-3">About</h2>
+              <div className="space-y-4 max-w-xl">
+                {node.description.split('\n\n').map((paragraph, idx) => (
+                  <p key={idx} className="text-[15px] leading-[1.7] text-slate-400">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </section>
+          )}
+
           {isCenterView && node.featuredLinks?.length > 0 && (
             <div className="mt-8 pt-6 border-t border-white/10">
               <h2 className="text-[12px] font-medium text-slate-400 mb-3">Constellation hubs</h2>
