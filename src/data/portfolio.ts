@@ -146,7 +146,7 @@ export const HUBS: PortfolioHub[] = [
     position: [0.0, -0.15, 0.0],
     scale: 1.0,
     subtitle:
-      'AI Security (MLSecOps), Local AI Infrastructure & Full-Stack Builder — Delhi, India.',
+      'AI Security (MLSecOps) & Agentic AI | Securing LLMs, RAG and Cloud Pipelines | 2x Hackathon / B-Plan Winner | BCA @ JIMS Rohini | SGFI U-19 National Cricketer',
     stat: {
       value: '5x Podium',
       label: 'national & college hackathons, pitch competitions & coding challenges',
