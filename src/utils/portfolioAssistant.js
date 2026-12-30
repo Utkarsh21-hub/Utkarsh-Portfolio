@@ -29,7 +29,7 @@ export function answerPortfolioQuery(rawQuery, activeNodeId = null) {
     'skills-core': ['python', 'java', 'sql', 'javascript', 'languages'],
     'skills-web': ['html', 'css', 'bootstrap', 'xml', 'supabase', 'google', 'cloud', 'firebase', 'vercel', 'figma'],
     'skills-ai-security': ['mlsecops', 'security', 'pytorch', 'langchain', 'git', 'github', 'ollama', 'docker', 'n8n', 'obsidian', 'wazuh', 'artex', 'decepticon'],
-    'skills-ai-stack': ['gemini', 'claude', 'comfyui', 'notebooklm', 'flow', 'studio'],
+    'skills-ai-stack': ['antigravitycli', 'antigravity', 'claude', 'comfyui', 'notebooklm', 'flow', 'studio'],
     achievements: ['achievement', 'achievements', 'award', 'awards', 'win', 'won', 'hackathon', 'prize', 'podium'],
     'ach-bplan': ['b-plan', 'bplan', 'business plan'],
     'ach-glitch': ['glitch', 'paytm', '6000', '6,000', 'builders', 'finalist'],
