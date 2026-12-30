@@ -336,11 +336,11 @@ export const HUBS: PortfolioHub[] = [
       'Core programming languages, modern web interfaces, local AI & security infrastructure, and agentic AI tooling.',
     stat: {
       value: '4 Domains',
-      label: '34 languages, frameworks, MLSecOps & agentic tools',
+      label: '33 languages, frameworks, MLSecOps & agentic tools',
     },
     description:
       'A tightly integrated technical stack spanning low-level languages, production React & Supabase engineering, self-hosted LLM/security labs, and cutting-edge AI builder workflows.',
-    tags: ['Python', 'TypeScript', 'React', 'Ollama', 'Docker', 'MLSecOps'],
+    tags: ['Python', 'JavaScript', 'React', 'Ollama', 'Docker', 'MLSecOps'],
     aiPrompt: 'Summarize Utkarsh’s skills across languages, web, AI security, and AI tooling.',
     children: [
       {
@@ -352,8 +352,8 @@ export const HUBS: PortfolioHub[] = [
         subtitle: 'Foundational systems, backend, and scripting languages.',
         description:
           'Strong foundations across typed and systems programming for algorithms, data pipelines, backend services, and security tooling.',
-        skills: ['Python', 'Java', 'C', 'SQL', 'JavaScript', 'TypeScript'],
-        tags: ['Python', 'Java', 'C', 'SQL', 'JavaScript', 'TypeScript'],
+        skills: ['Python', 'Java', 'C', 'SQL', 'JavaScript'],
+        tags: ['Python', 'Java', 'C', 'SQL', 'JavaScript'],
         aiPrompt: 'What core programming languages does Utkarsh work with?',
       },
       {
@@ -366,17 +366,27 @@ export const HUBS: PortfolioHub[] = [
         description:
           'Building fast, accessible, high-contrast web interfaces paired with Supabase/Firebase backends and Figma design workflows.',
         skills: [
-          'React',
-          'HTML5',
-          'CSS3',
-          'Tailwind CSS',
+          'HTML',
+          'CSS',
           'Bootstrap',
+          'XML',
           'Supabase',
+          'Google Cloud',
           'Firebase',
-          'Figma',
           'Vercel',
+          'Figma',
         ],
-        tags: ['React', 'Tailwind CSS', 'Supabase', 'Firebase', 'Figma', 'Vercel'],
+        tags: [
+          'HTML',
+          'CSS',
+          'Bootstrap',
+          'XML',
+          'Supabase',
+          'Google Cloud',
+          'Firebase',
+          'Vercel',
+          'Figma',
+        ],
         aiPrompt: 'What web frameworks, databases, and design tools does Utkarsh use?',
       },
       {
