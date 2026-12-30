@@ -202,7 +202,6 @@ export const HUBS: PortfolioHub[] = [
           "Construction & Demolition (C&D) waste tracking and regulatory compliance platform connecting builders, transporters, and recycling facilities across Delhi-NCR under India's 2025 waste regulations.",
         description:
           "Construction & Demolition (C&D) waste tracking and regulatory compliance platform connecting builders, transporters, and recycling facilities across Delhi-NCR under India's 2025 waste regulations.",
-        stack: ['React', 'Supabase', 'Compliance Workflows', 'Full-Stack Architecture'],
         tag: 'GovTech / Sustainability / Winner',
         tags: ['React', 'Supabase', 'Compliance Workflows', 'Full-Stack Architecture'],
         links: { live: '#', github: '#' },
@@ -224,7 +223,6 @@ export const HUBS: PortfolioHub[] = [
           'Modular local AI operating system orchestrating local LLMs (Qwen coding models via Ollama), Docker containers, n8n automations, Obsidian, and CLI agents for zero-API-cost research, document generation, and automated workflows.',
         description:
           'Modular local AI operating system orchestrating local LLMs (Qwen coding models via Ollama), Docker containers, n8n automations, Obsidian, and CLI agents for zero-API-cost research, document generation, and automated workflows.',
-        stack: ['Ollama', 'Docker', 'n8n', 'Obsidian', 'Local LLMs', 'Python'],
         tag: 'AI Infrastructure / MLSecOps',
         tags: ['Ollama', 'Docker', 'n8n', 'Obsidian', 'Local LLMs', 'Python'],
         links: { live: '#', github: '#' },
@@ -246,7 +244,6 @@ export const HUBS: PortfolioHub[] = [
           'Online Legal Metrology verification prototype built to streamline digital compliance checks and inspection transparency.',
         description:
           'Online Legal Metrology verification prototype built to streamline digital compliance checks and inspection transparency.',
-        stack: ['React', 'Supabase', 'PostgreSQL'],
         tag: 'CivicTech / SIH',
         tags: ['React', 'Supabase', 'PostgreSQL'],
         links: { live: '#', github: '#' },
@@ -268,7 +265,6 @@ export const HUBS: PortfolioHub[] = [
           'Privacy-focused web assistant guiding citizens through Indian government service portals independently without cyber cafes or intermediaries.',
         description:
           'Privacy-focused web assistant guiding citizens through Indian government service portals independently without cyber cafes or intermediaries.',
-        stack: ['Web Stack', 'Privacy-First UX', 'Citizen Workflows'],
         tag: 'Accessibility / Digital Public Infrastructure',
         tags: ['Web Stack', 'Privacy-First UX', 'Citizen Workflows'],
         links: { live: '#', github: '#' },
@@ -290,7 +286,6 @@ export const HUBS: PortfolioHub[] = [
           'Dark-mode Security Operations Center (SOC) dashboard designed in Figma for rapid threat triage, live telemetry hierarchy, and alert clarity.',
         description:
           'Dark-mode Security Operations Center (SOC) dashboard designed in Figma for rapid threat triage, live telemetry hierarchy, and alert clarity.',
-        stack: ['Figma', 'Design Systems', 'Security UX'],
         tag: 'Cybersecurity / UI Design',
         tags: ['Figma', 'Design Systems', 'Security UX'],
         links: { live: '#', github: '#' },
@@ -312,7 +307,6 @@ export const HUBS: PortfolioHub[] = [
           "Multi-stage generative AI pipeline combining Meta's Segment Anything Model (SAM) and Stable Diffusion inpainting with IP-Adapter to render realistic vertical green walls on indoor and outdoor spaces.",
         description:
           "Multi-stage generative AI pipeline combining Meta's Segment Anything Model (SAM) and Stable Diffusion inpainting with IP-Adapter to render realistic vertical green walls on indoor and outdoor spaces.",
-        stack: ['Python', 'PyTorch', 'Meta SAM', 'Stable Diffusion'],
         tag: 'Computer Vision / GenAI',
         tags: ['Python', 'PyTorch', 'Meta SAM', 'Stable Diffusion'],
         links: { live: '#', github: '#' },
