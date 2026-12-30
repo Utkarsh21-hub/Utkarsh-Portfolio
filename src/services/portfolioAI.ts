@@ -58,7 +58,7 @@ export const GUIDED_TOUR_STOPS: readonly GuidedTourStop[] = [
     hubId: 'achievements',
     label: 'Achievements',
     narration:
-      'Here are Utkarsh’s Achievements — five national and college podium finishes, a Top 30 spot out of six thousand at Corporate Glitch, and ongoing MLSecOps research.',
+      'Here are Utkarsh’s Achievements — five national and college podium finishes, a Top 30 spot out of six thousand at Corporate Glitch, and national-level SGFI cricket.',
   },
   {
     hubId: 'gallery',

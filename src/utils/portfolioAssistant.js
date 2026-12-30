@@ -37,7 +37,6 @@ export function answerPortfolioQuery(rawQuery, activeNodeId = null) {
     'ach-pitchignite': ['ignite', 'pitch'],
     'ach-sih': ['internal', 'sih'],
     'ach-sgfi': ['sgfi', 'cricket', 'cricketer', 'athlete', 'u-19'],
-    'ach-research': ['research', 'paper', 'conference'],
     gallery: ['gallery', 'visual', 'archive', 'screenshots', 'blueprints', 'diagrams', 'autocad'],
     'gal-cyberguard': ['telemetry', 'dark telemetry'],
     'gal-malbazero': ['compliance architecture'],

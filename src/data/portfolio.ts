@@ -162,7 +162,7 @@ export const HUBS: PortfolioHub[] = [
     featuredLinks: [
       { targetId: 'projects', title: 'Projects', note: '6 flagship platforms, CV pipelines & systems' },
       { targetId: 'skills', title: 'Skills & Tooling', note: 'Languages, web, MLSecOps & AI stack' },
-      { targetId: 'achievements', title: 'Achievements', note: '5x podium finishes, finals & research' },
+      { targetId: 'achievements', title: 'Achievements', note: '5x podium finishes, finals & athletics' },
       { targetId: 'gallery', title: 'Visual Archive', note: 'Curated dark-mode engineering blueprints' },
       { targetId: 'contact', title: 'Contact', note: 'Email, GitHub, LinkedIn & Resume' },
     ],
@@ -452,7 +452,7 @@ export const HUBS: PortfolioHub[] = [
     ],
   },
 
-  // HUB 3: ACHIEVEMENTS (upper-center-left concentric orbital rings with 7 child satellites)
+  // HUB 3: ACHIEVEMENTS (upper-center-left concentric orbital rings with 6 child satellites)
   {
     id: 'achievements',
     kind: 'achievements',
@@ -463,15 +463,15 @@ export const HUBS: PortfolioHub[] = [
     position: [-2.35, 2.95, -0.65],
     scale: 1.0,
     subtitle:
-      'National competition victories, grand finals, athletics, and ongoing MLSecOps conference research.',
+      'National competition victories, grand finals, and national-level athletics.',
     stat: {
       value: '5x Podium + Top 30',
       label: 'national & college wins, 6,000+ finalist & SGFI U-19 cricketer',
     },
     description:
-      'A record of high-pressure execution across national business plan competitions, algorithmic hackathons, national-level cricket, and academic AI security research.',
-    tags: ['5x Podium', 'Top 30 / 6,000+', 'SGFI U-19', 'MLSecOps Paper'],
-    aiPrompt: 'List Utkarsh’s competition awards, athletic honors, and research milestones.',
+      'A record of high-pressure execution across national business plan competitions, algorithmic hackathons, and national-level cricket.',
+    tags: ['5x Podium', 'Top 30 / 6,000+', 'SGFI U-19'],
+    aiPrompt: 'List Utkarsh’s competition awards and athletic honors.',
     children: [
       {
         id: 'ach-bplan',
@@ -562,21 +562,6 @@ export const HUBS: PortfolioHub[] = [
         stat: { value: 'SGFI U-19', label: 'National-level cricketer' },
         tags: ['SGFI U-19', 'National Athlete', 'Cricket'],
         aiPrompt: 'Tell me about Utkarsh’s background as an SGFI U-19 National Cricketer.',
-      },
-      {
-        id: 'ach-research',
-        parentId: 'achievements',
-        kind: 'achievement-item',
-        label: 'Research — MLSecOps Paper',
-        rank: 'Research (In Progress)',
-        detail: 'AI Security & MLSecOps national conference paper',
-        position: [-4.25, 2.55, -0.9],
-        subtitle: 'AI Security & MLSecOps national conference paper',
-        description:
-          'Authoring a national conference research paper examining AI Security, MLSecOps hardening, adversarial threats, and digital forensic resilience.',
-        stat: { value: 'In Progress', label: 'AI Security & MLSecOps national conference paper' },
-        tags: ['AI Security', 'MLSecOps', 'Conference Paper'],
-        aiPrompt: 'What is Utkarsh’s AI Security & MLSecOps conference paper about?',
       },
     ],
   },

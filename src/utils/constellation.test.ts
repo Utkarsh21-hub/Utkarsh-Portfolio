@@ -55,11 +55,11 @@ test('portfolio.ts defines Center Hub + 5 outer hubs and exact 4 primary story h
   assert.deepEqual(STORY_HUB_IDS, ['projects', 'skills', 'achievements', 'gallery']);
   assert.equal(getHubById('projects')?.children.length, 6);
   assert.equal(getHubById('skills')?.children.length, 4);
-  assert.equal(getHubById('achievements')?.children.length, 7);
+  assert.equal(getHubById('achievements')?.children.length, 6);
   assert.equal(getHubById('gallery')?.children.length, 6);
   assert.equal(GALLERY_ITEMS.length, 6);
   assert.equal(getHubById('contact')?.contactChannels?.length, 4);
-  assert.equal(ALL_NODES.length, 6 + 6 + 4 + 7 + 6);
+  assert.equal(ALL_NODES.length, 6 + 6 + 4 + 6 + 6);
   assert.equal(
     PORTFOLIO_COPYRIGHT,
     '© 2026 Utkarsh Srivastava — Built with precision in Delhi.'
